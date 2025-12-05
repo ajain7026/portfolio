@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditi Jain - HR Professional Portfolio</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fade-in 1s ease-out;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        const Briefcase = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>;
+        const Mail = ({size = 24}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>;
+        const Phone = ({size = 24}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>;
+        const Linkedin = ({size = 24}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>;
+        const Award = ({size = 24}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>;
+        const Users = ({size = 24}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>;
+        const TrendingUp = ({size = 24}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>;
+        const BookOpen = ({size = 24}) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>;
+
+        function Portfolio() {
+            const [scrollY, setScrollY] = useState(0);
+
+            useEffect(() => {
+                const handleScroll = () => setScrollY(window.scrollY);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const experiences = [
+                {
+                    company: "Consign Space Solutions Pvt. Ltd.",
+                    role: "Sr. HR Executive",
+                    period: "Oct 2024 – Present",
+                    location: "Jaipur, Rajasthan",
+                    highlights: [
+                        "Managing end-to-end recruitment for C2H profiles",
+                        "Overseeing core HR operations, payroll coordination, and compliance",
+                        "Implementing employee engagement initiatives",
+                        "Coordinating performance management activities"
+                    ]
+                },
+                {
+                    company: "NLET Initiatives Pvt. Ltd.",
+                    role: "HR Generalist",
+                    period: "May 2022 – Sep 2024",
+                    location: "Jaipur, Rajasthan",
+                    highlights: [
+                        "Managed end-to-end recruitment including job postings and interviews",
+                        "Developed and implemented HR policies",
+                        "Led website project management",
+                        "Supervised social media team and content creation"
+                    ]
+                },
+                {
+                    company: "Neerja Modi School",
+                    role: "Admission Counsellor to HR Executive",
+                    period: "Jul 2019 – Apr 2022",
+                    location: "Chittorgarh, Rajasthan",
+                    highlights: [
+                        "Provided admission counseling",
+                        "Supported HR in recruitment and documentation",
+                        "Led event planning and team coordination",
+                        "Managed end-to-end recruitment and payroll"
+                    ]
+                }
+            ];
+
+            const expertise = [
+                { icon: Users, title: "Recruitment & Talent Acquisition", color: "from-blue-500 to-cyan-500" },
+                { icon: TrendingUp, title: "Employee Relations", color: "from-purple-500 to-pink-500" },
+                { icon: Award, title: "Performance Management", color: "from-orange-500 to-red-500" },
+                { icon: Briefcase, title: "HRMS & ATS Systems", color: "from-green-500 to-emerald-500" },
+                { icon: BookOpen, title: "Content & Social Media", color: "from-indigo-500 to-blue-500" },
+                { icon: Users, title: "Client Relationship Mgmt", color: "from-pink-500 to-rose-500" }
+            ];
+
+            return (
+                <div className="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen text-white">
+                    {/* Navigation */}
+                    <nav className="fixed top-0 w-full bg-slate-900/80 backdrop-blur-lg z-50 border-b border-purple-500/20">
+                        <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+                            <div className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                AJ
+                            </div>
+                            <div className="flex gap-6">
+                                {['Home', 'About', 'Experience', 'Contact'].map((item) => (
+                                    <a
+                                        key={item}
+                                        href={`#${item.toLowerCase()}`}
+                                        className="hover:text-purple-400 transition-colors duration-300"
+                                    >
+                                        {item}
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
+                        <div className="absolute inset-0">
+                            {[...Array(50)].map((_, i) => (
+                                <div
+                                    key={i}
+                                    className="absolute bg-purple-500/10 rounded-full animate-pulse"
+                                    style={{
+                                        width: Math.random() * 300 + 50 + 'px',
+                                        height: Math.random() * 300 + 50 + 'px',
+                                        left: Math.random() * 100 + '%',
+                                        top: Math.random() * 100 + '%',
+                                        animationDelay: Math.random() * 5 + 's',
+                                        animationDuration: Math.random() * 10 + 5 + 's'
+                                    }}
+                                />
+                            ))}
+                        </div>
+                        
+                        <div className="text-center z-10 px-6" style={{ transform: `translateY(${scrollY * 0.5}px)` }}>
+                            <div className="mb-6 animate-bounce">
+                                <div className="w-32 h-32 mx-auto bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-5xl font-bold shadow-2xl">
+                                    AJ
+                                </div>
+                            </div>
+                            <h1 className="text-6xl font-bold mb-4 animate-fade-in">
+                                <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+                                    Aditi Jain
+                                </span>
+                            </h1>
+                            <h2 className="text-3xl mb-6 text-purple-300">Senior HR Executive</h2>
+                            <p className="text-xl text-gray-300 max-w-2xl mx-auto mb-8">
+                                6+ years of experience delivering outstanding HR solutions with a passion for talent acquisition, 
+                                employee engagement, and organizational excellence.
+                            </p>
+                            <div className="flex gap-4 justify-center">
+                                <a href="mailto:aditij7026@gmail.com" className="bg-gradient-to-r from-purple-600 to-pink-600 px-8 py-3 rounded-full hover:scale-110 transition-transform duration-300 flex items-center gap-2">
+                                    <Mail size={20} />
+                                    Get in Touch
+                                </a>
+                                <a href="#experience" className="border-2 border-purple-400 px-8 py-3 rounded-full hover:bg-purple-400/20 transition-all duration-300">
+                                    View Work
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* About Section */}
+                    <section id="about" className="py-20 px-6">
+                        <div className="max-w-6xl mx-auto">
+                            <h2 className="text-5xl font-bold mb-12 text-center bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                About Me
+                            </h2>
+                            <div className="grid md:grid-cols-2 gap-12 items-center">
+                                <div className="space-y-6">
+                                    <p className="text-lg text-gray-300">
+                                        Responsible and adaptable HR professional passionate about delivering outstanding quality 
+                                        and service. With over 6 years of industry experience, I've built a strong track record in 
+                                        talent acquisition, employee relations, and HR operations.
+                                    </p>
+                                    <div className="bg-slate-800/50 p-6 rounded-2xl backdrop-blur-sm border border-purple-500/20">
+                                        <h3 className="text-2xl font-bold mb-4 text-purple-400">Education</h3>
+                                        <div className="space-y-4">
+                                            <div>
+                                                <div className="font-semibold text-lg">MBA - HR & IT</div>
+                                                <div className="text-gray-400">RTU, Kota, Rajasthan • 2021</div>
+                                            </div>
+                                            <div>
+                                                <div className="font-semibold text-lg">BCA</div>
+                                                <div className="text-gray-400">Vikram University, Ujjain, MP • 2019</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="grid grid-cols-2 gap-4">
+                                    {expertise.map((item, idx) => {
+                                        const Icon = item.icon;
+                                        return (
+                                            <div
+                                                key={idx}
+                                                className="bg-slate-800/50 p-6 rounded-2xl backdrop-blur-sm border border-purple-500/20 hover:scale-105 transition-transform duration-300 hover:border-purple-400"
+                                            >
+                                                <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${item.color} flex items-center justify-center mb-4`}>
+                                                    <Icon size={24} />
+                                                </div>
+                                                <h4 className="font-semibold text-sm">{item.title}</h4>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Experience Section */}
+                    <section id="experience" className="py-20 px-6 bg-slate-900/50">
+                        <div className="max-w-6xl mx-auto">
+                            <h2 className="text-5xl font-bold mb-12 text-center bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                Professional Journey
+                            </h2>
+                            <div className="space-y-8">
+                                {experiences.map((exp, idx) => (
+                                    <div
+                                        key={idx}
+                                        className="bg-slate-800/50 p-8 rounded-2xl backdrop-blur-sm border border-purple-500/20 hover:border-purple-400 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/20"
+                                    >
+                                        <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
+                                            <div>
+                                                <h3 className="text-2xl font-bold text-purple-400 mb-2">{exp.role}</h3>
+                                                <h4 className="text-xl text-gray-300 mb-2">{exp.company}</h4>
+                                            </div>
+                                            <div className="text-right">
+                                                <div className="text-pink-400 font-semibold">{exp.period}</div>
+                                                <div className="text-gray-400">{exp.location}</div>
+                                            </div>
+                                        </div>
+                                        <ul className="space-y-2">
+                                            {exp.highlights.map((highlight, i) => (
+                                                <li key={i} className="flex items-start gap-3 text-gray-300">
+                                                    <span className="text-purple-400 mt-1">▹</span>
+                                                    <span>{highlight}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Contact Section */}
+                    <section id="contact" className="py-20 px-6">
+                        <div className="max-w-4xl mx-auto text-center">
+                            <h2 className="text-5xl font-bold mb-8 bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                                Let's Connect
+                            </h2>
+                            <p className="text-xl text-gray-300 mb-12">
+                                Ready to discuss how I can contribute to your organization's success
+                            </p>
+                            <div className="grid md:grid-cols-3 gap-6">
+                                <a href="mailto:aditij7026@gmail.com" className="bg-slate-800/50 p-8 rounded-2xl backdrop-blur-sm border border-purple-500/20 hover:border-purple-400 hover:scale-105 transition-all duration-300">
+                                    <Mail className="mx-auto mb-4 text-purple-400" size={40} />
+                                    <div className="font-semibold">Email</div>
+                                    <div className="text-gray-400 text-sm mt-2">aditij7026@gmail.com</div>
+                                </a>
+                                <a href="tel:+917733002302" className="bg-slate-800/50 p-8 rounded-2xl backdrop-blur-sm border border-purple-500/20 hover:border-purple-400 hover:scale-105 transition-all duration-300">
+                                    <Phone className="mx-auto mb-4 text-pink-400" size={40} />
+                                    <div className="font-semibold">Phone</div>
+                                    <div className="text-gray-400 text-sm mt-2">+91-7733002302</div>
+                                </a>
+                                <a href="https://linkedin.com/in/aditi-jain-52198b1ab" target="_blank" rel="noopener noreferrer" className="bg-slate-800/50 p-8 rounded-2xl backdrop-blur-sm border border-purple-500/20 hover:border-purple-400 hover:scale-105 transition-all duration-300">
+                                    <Linkedin className="mx-auto mb-4 text-blue-400" size={40} />
+                                    <div className="font-semibold">LinkedIn</div>
+                                    <div className="text-gray-400 text-sm mt-2">Connect with me</div>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="py-8 px-6 border-t border-purple-500/20 text-center text-gray-400">
+                        <p>© 2024 Aditi Jain. All rights reserved.</p>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Portfolio />);
+    </script>
+</body>
+</html>
